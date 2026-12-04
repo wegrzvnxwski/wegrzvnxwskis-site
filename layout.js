@@ -2,7 +2,7 @@
   function wrzucStopke() {
     const html = `
             <div class="the-veri-end">
-                <small>&#x1F12F; <span id="rok"></span> Kacprowa Strona. Wszystkie prawa nie istnieją.</small>
+                <small>&#x1F12F; <span id="rok"></span> wegrzvnxwski. Wszystkie prawa nie istnieją.</small>
             </div>
     `;
     const lo = document.getElementById("stopka");
@@ -13,37 +13,120 @@
   function miniNavbarek() {
     const html = `
                 <ul class="minimal-nav">
-                    <li><a href="index" title="Strona główna" class="nav-link"><img src="images/home.png" alt="Strona główna"></a></li>
-                    <li><a href="aboutme" title="O mnie" class="nav-link"><img src="images/aboutme.png" alt="O mnie"></a></li>
-                    <li><a href="galeria" title="Galeria" class="nav-link"><img src="images/galeria.png" alt="Galeria"></a></li>
-                    <li><a href="albums" title="Albumy, które siadły" class="nav-link"><img src="images/albums.png" alt="Albumy, które siadły"></a></li>
-                    <li><a href="fortpolio" title="Portfolio i doświadczenie zawodowe (aka chwaliposty)" class="nav-link"><img src="images/portfolio.png" alt="fortpolio"></a></li>
-                    <!-- <li><a href="en/" title="English version" class="nav-link"><img src="" alt="">-->
+                    <li><a href="index" title="Strona główna" class="nav-link"><img src="images/icons/home.png" alt="Strona główna"></a></li>
+                    <li><a href="aboutme" title="O mnie" class="nav-link"><img src="images/icons/aboutme.png" alt="O mnie"></a></li>
+                    <li><a href="albums" title="Albumy, które siadły" class="nav-link"><img src="images/icons/albums.png" alt="Albumy, które siadły"></a></li>
+                    <li><a href="ksiazki" title="Moja biblioteczka" class="nav-link"><img src="images/icons/book.png" alt="książka"></a></li>
                 </ul>
     `;
     const lo = document.getElementById("navbarek");
     if (lo) lo.innerHTML = html;
   }
 
-    /*function highlight(){
-    const aktualnaStrona = window.location.pathname;
-    const linkiNavbar = document.querySelectorAll(".minimal-nav a");
-
-
-    linkiNavbar.forEach(link => {
-      if (link.getAttribute("href") && aktualnaStrona.includes(link.getAttribute("href"))) {
-        link.classList.add("currently-here");
-      }
-    });
-  }*/
-
-
     document.addEventListener("DOMContentLoaded", () => {
     wrzucStopke();
     miniNavbarek();
-    //highlight();
   });
 })();
+
+// menus kontekstowy
+
+const menuItems = [
+    { label: "⌂  Homepage", action: "home" },
+    { label: "←  Go back", action: "back" },
+    { label: "⟳  Reload", action: "reload" },
+    { separator: true },
+    { label: "▣  Copy page URL", action: "copy" },
+    { label: "🐦︎  Feed the birbs", action: "birbs" },
+    { separator: true },
+    { label: "🚎︎  Trolleybus?", action: "trolleybus", danger: true }
+];
+
+let activeMenu = null;
+
+function closeMenu() {
+    activeMenu?.remove();
+    activeMenu = null;
+}
+
+function createMenu(x, y) {
+    closeMenu();
+
+    const menu = document.createElement("div");
+    menu.className = "context-menu";
+
+    menuItems.forEach(item => {
+        if (item.separator) {
+            const separator = document.createElement("div");
+            separator.className = "menu-separator";
+            menu.appendChild(separator);
+            return;
+        }
+
+        const button = document.createElement("button");
+        button.textContent = item.label;
+
+        if (item.danger) button.classList.add("danger");
+
+        button.addEventListener("click", () => {
+            handleAction(item.action);
+            closeMenu();
+        });
+
+        menu.appendChild(button);
+    });
+
+    document.body.appendChild(menu);
+    activeMenu = menu;
+
+    const rect = menu.getBoundingClientRect();
+
+    menu.style.left =
+        `${Math.max(5, Math.min(x, innerWidth - rect.width - 5))}px`;
+
+    menu.style.top =
+        `${Math.max(5, Math.min(y, innerHeight - rect.height - 5))}px`;
+}
+
+function handleAction(action) {
+    switch (action) {
+        case "home":
+            location.href = "./";
+            break;
+        case "back":
+            history.back();
+            break;
+        case "reload":
+            location.reload();
+            break;
+        case "copy":
+            navigator.clipboard.writeText(location.href);
+            break;
+        case "birbs":
+            window.open("https://www.youtube.com/watch?v=Ujd5E9wTqfs", "_blank", "noopener,noreferrer"); // ptoki sobie żrą
+            break;
+        case "trolleybus":
+            window.open("https://www.youtube.com/@tyskielinietrolejbusowe6171", "_blank", "noopener,noreferrer");
+            break;
+    }
+}
+
+document.addEventListener("contextmenu", event => {
+    event.preventDefault();
+    createMenu(event.clientX, event.clientY);
+});
+
+document.addEventListener("pointerdown", event => {
+    if (activeMenu && !activeMenu.contains(event.target)) {
+        closeMenu();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+});
+
+// easter eggi tu
 
 function wsadzWroblaDoPierdla(){
   while(document.body.firstChild){

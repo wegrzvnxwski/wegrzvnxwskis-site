@@ -1,3 +1,15 @@
+@font-face {
+  font-family: "Kapis Handwriting";
+  src: url("fonts/KapisHandwriting-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Google Sans";
+  src: url('fonts/Google_Sans/GoogleSans-VariableFont_GRAD\,opsz\,wght.ttf');
+}
+
 /* =============== GŁÓWNY STYL =============== */
 html, body {
   margin: 0;
@@ -16,6 +28,7 @@ html, body {
   background-position: center;
   background-attachment: fixed;
   scroll-behavior: smooth;
+  cursor: url('cursors/arrow.png'), auto;
 }
 
 @keyframes fadeInMain {
@@ -23,7 +36,7 @@ html, body {
   to { opacity: 1; }
 }
 
-body *:not(.popup):not(.popup *):not(.popup-inner):not(.popup-inner *){
+body{
   animation: fadeInMain 0.7s ease;
   -webkit-animation: fadeInMain 0.7s ease;
 }
@@ -40,10 +53,11 @@ main {
 }
 
 h1{
-  font-family: "Indie Flower", monospace;
+  font-family: "Kapis Handwriting", monospace;
   text-align:center;
+  font-weight:lighter;
   margin-top:20px;
-  font-size:2.5em;
+  font-size:3.5em;
 }
 
 ::-webkit-scrollbar {
@@ -65,6 +79,54 @@ h1{
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(53, 53, 53, 0.3) #000;
+}
+
+/* menu kontekstowe */
+
+.context-menu {
+    position: fixed;
+    z-index: 999999;
+    width: 220px;
+    padding: 6px;
+    background: #111;
+    border: 1px solid #444;
+    color: #ddd;
+    font: 13px monospace;
+    box-shadow: 4px 4px 0 #000;
+}
+
+.context-menu button {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.context-menu button:hover {
+    background: #333;
+    color: white;
+}
+
+.menu-footer {
+    padding: 8px 10px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.menu-separator {
+    height: 1px;
+    background: #333;
+    margin: 5px 0;
+}
+
+.context-menu .danger {
+    color: rgb(102, 221, 114);
 }
 
 /* =============== ELEMENTY WSPÓLNE =============== */
@@ -98,9 +160,9 @@ h1{
     padding: 10px 0;
 }
 
-/* =============== ABOUTME.HTML (i częściowo fortpolio.html) =============== */
+/* =============== ABOUTME.HTML =============== */
 
-.aboutme, .fortpolio{
+.kafelki-wrapper{
   display: flex;
   flex-wrap: wrap;
   gap: 2.5rem;
@@ -108,7 +170,7 @@ h1{
   justify-content: center;
 }
 
-.abtme, .fortpolio-kawalek{
+.kafelek{
   background-color: #111111c5;
   padding:20px 20px;
   flex: 1 1 450px;
@@ -116,12 +178,12 @@ h1{
   transition: all 0.3s ease;
 }
 
-.abtme a{
+.kafelek a{
   color: #a4c4db;
   text-decoration: none;
 }
 
-.abtme:hover, .fortpolio-kawalek:hover{
+.kafelek:hover{
   background: #111;
   box-shadow: 0 0 10px #222;
 
@@ -141,7 +203,7 @@ h1{
 
 /* =============== TRANSIT.HTML (przestarzałe) =============== */
 
-.transit{
+/* .transit{
   margin:20px 40px;
 }
 
@@ -158,7 +220,7 @@ h1{
 .trnst-vids{
   text-align: center;
   margin-bottom: 20px;
-}
+} /*
 
 /* =============== INDEX.HTML =============== */
 
@@ -270,9 +332,9 @@ h1{
   }
 }
 
-/* =============== GALERIA.HTML =============== */
+/* =============== GALERIA.HTML (przestarzałe) =============== */
 
-.gal{
+/*.gal{
   font-size:4rem;
 }
 
@@ -380,11 +442,11 @@ h1{
 .buttons img{
   width:25px;
   height:auto;
-}
+}*/
 
-/* =============== FORTPOLIO.HTML =============== */
+/* =============== FORTPOLIO.HTML (przestarzałe) =============== */
 
-.fortpolio-kawalek:hover{
+/*.fortpolio-kawalek:hover{
   cursor:pointer;
 }
 
@@ -464,7 +526,7 @@ h1{
 
 .cv:hover{
   cursor:pointer;
-}
+}*/
 
 /* =============== KSIAZKI.HTML =============== */
 

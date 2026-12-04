@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#000000">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nic tu ciekawego, możesz wyjść bez obaw że coś cię ominie. A tak serio to strona o mnie.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.wegrzvnxwski.github.io/wegrzvnxwskis-site/bords">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Indie+Flower&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/icon.png">
+    <title>Bords - Kacprowa strona</title>
+    <script src="layout.js" defer></script>
+    <style>
+        .ptok{
+            display:flex;
+            gap:15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ptok p{
+            cursor:pointer;
+        }
+
+        #ptoszek{
+            margin: 20px 40px;
+            padding:20px;
+            background-color: rgba(81, 78, 78, 0.8);
+            text-align: center;
+        }
+
+        .ptoszek-blok{
+            display:flex;
+            flex-direction: row-reverse;
+        }
+
+        .ptoszek-blok p{
+            text-align: left;
+            justify-self: center;
+            align-self: center;
+        }
+
+        .ptoszek-blok figcaption{
+            font-size: small;
+        }
+
+        #ptoszek img{
+            max-height: 300px;
+        }
+
+        noscript{
+            text-align: center;
+        }
+    </style>
+    <script>
+        const startowka = `
+            <h2>Wybierz ptoszka proszę. Albo nie, czekaj, zanim wybierzesz...</h2>
+            <p>Wszystkie zdjęcia mojego autorstwa są takie ohydne, bo robiłem je ja. Noskill, który płoszy ptaki samą egzystencją. Nie no, może nie aż tak, ale żeby zdobyć obojętnie jakie zdjęcie, musiałem operować na (często) dużym zoomie.</p>
+            <p>Wbrew pozorom, ptasia fotografia to ciężki kawał chleba (lol) bez umiejętności i sprzętu, a mój sprzęt ogranicza się do Motoroli Edge 40 Pro (dzięki, Kuba!). Ale póki widać ptoka, to widać.</p>
+        `
+        document.addEventListener("DOMContentLoaded", () => {
+            const ptoszek = document.getElementById("ptoszek");
+            ptoszek.innerHTML = startowka;
+  
+
+        const listaPtokow = {
+            'Wróbel':{
+                nazwa: 'Wróbel domowy',
+                nazwaLacinska: 'Passer domesticus',
+                opis: `Przez niektórych nazywany szczurem ze skrzydłami. Ci niektórzy chyba potrzebują okularów, ponieważ wróbel nie jest ani trochę podobny do szczura. 
+                <br> Wróbel domowy (nie mylić z polnym) jest bardzo drobnym ptakiem, waży zaledwie 20-40 g (choć wygląda jak niezły grubas), mierzy zaledwie 16-18 cm, a słychać go na całym osiedlu. Jeśli to samiec, to najczęściej nawołuje samiczki. Co do nawoływania samiczek... 
+                <br> Wróbel to ptak z bardzo wysokim libido. Cimcirimcim kilkadziesiąt razy dziennie? Dla niego to żaden problem. No, panowie, możecie pozazdrościć maluchowi wytrzymałości.
+                <br> Inną sprawą jest fenomen nazwiska Wróbel i jego podejrzanie wysokiego występowania na Śląsku. Uwaga, rabbit hole dla odważnych. Ćwir ćwir.
+                `,
+                img: 'wrobel.jpg',
+                komentarz: 'żerują tam, gdzie dużo ludzi, z nadzieją że któryś z człowieków zgubi bułkę.'
+            },
+            'Mazurek':{
+                nazwa: 'Wróbel polny, mazurek',
+                nazwaLacinska: 'Passer montanus',
+                opis: `Wielu mylnie twierdzi, że moim ptakiem #1 jest wróbel. Gówno prawda. Jest to mazurek.
+                <br> Trochę mniejszy kuzyn domesticusa, 22-25 g, 13,5-14,5 cm, w zależności od miejsca bytowania albo wejdzie ci na buta, albo zacznie nawoływać innych do ucieczki, bo "duży idzie".
+                <br> No co ja mogę więcej powiedzieć... no kuzyn domesticusa.`,
+                img: 'mazurek.jpg',
+                komentarz: 'jak już idziesz zrobić zakupy na Zwierzynieckiej, to kup też trochę słonecznika. kto mieszka w Tychach ten wie.'
+            },
+            'Bogatka':
+            {
+                nazwa: 'Sikorka bogatka',
+                nazwaLacinska: 'Parus major',
+                opis: `Boss karmnika. Nie wiem czy to jest ptak, który najbardziej lubi karmnik, ale na pewno jest najbardziej bezczelny. Leci druga bogatka do karmnika? To wypad, bo ja tu rządzę, byłam pierwsza.
+                <br> 13-15 cm, 14-22 g, czyli dosłownie mazurek, ale z mniejszą masą.
+                <br> Bogatka to ptak, który je wszystko. Chociaż uwielbia owady, to lubi też wciągnąć padlinę. Smacznego.`,
+                img: 'bogatka.jpg',
+                komentarz: `I'm a bitch, I'm a boss... karmnika.`
+            },
+            'Modraszka':
+            {
+                nazwa: 'Modraszka, sikora modra',
+                nazwaLacinska: 'Cyanistes caeruleus',
+                opis:`Maluchy są mega urocze, polecam. Ale dobra, na poważnie.
+                <br> Mniejsze to od wróbla, bo jest długie na 10,5-12 cm, a waży 9-13 g. Oleju w głowie też ma trochę mniej od wróbla, bo potrafi zwisać do góry nogami, i często chętnie to robi. No modracha.
+                <br>Mało płochliwe, podlotki to już w ogóle potrafią po prostu usiąść na chodniku i cię perfidnie obserwować. No modracha.`,
+                img: 'modracha.jpg',
+                komentarz: 'mamo, co to jest? takie duże, ma takie czarne coś, celuje tym we mnie... mamo? MAMO? 🫪'
+            },
+            'Kawka':
+            {
+                nazwa: 'Kawka',
+                nazwaLacinska: 'Corvus monedula',
+                opis: `Kawka to wyjątkowo mądry ptak, jak na krukowate przystało. Chociaż czasami na tendencje do wtapiania się w tłum i udawania gołębi.
+                <br> 30-39 cm, 136-265 g, czyli taki średniak bym powiedział.`,
+                img: 'kawka.jpg',
+                komentarz: 'no, kawka.'
+            },
+            'Kruk':{
+                nazwa: 'Kruk',
+                nazwaLacinska: 'Corvus corax',
+                opis: `Duży, czarny ptak z bardzo silnym dziobem. Jest bardzo mądry i potrafi rozwiązywać problemy.
+                <br> 45-60 cm, 500-1000 g, całkiem nieźle jak na tak majestatycznego ptaka.
+                <br> Funfact: kruk był ptakiem przewodnim w Life is Strange: Before the Storm. Symbolizuje on Williama Price (ojca Chloe), możliwe też, że był symbolem żałoby po jego odejściu.`,
+                img: 'kruk.jpg',
+                komentarz: 'jego komentować nie trzeba.'
+            }
+        };
+        
+        document.querySelectorAll('.ptok p').forEach(p => {
+            p.addEventListener('click', () => {
+            const ptoki = listaPtokow[p.textContent];
+            ptoszek.innerHTML = `
+                <h2>${ptoki.nazwa} (${ptoki.nazwaLacinska})</h2>
+                <div class="ptoszek-blok">
+                    <figure>
+                        <img src="images/bords/${ptoki.img}" alt="${ptoki.nazwa}">
+                        <figcaption>${ptoki.komentarz}</figcaption>
+                    </figure>
+                    <p>${ptoki.opis}</p>
+                </div>
+                <small>Kliknij kolejną nazwę ptoka, aby przejść do następnego opisu</small>
+            `;
+            });
+        });
+        });
+    </script>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <nav id="navbarek"></nav>
+            <h1>Ptoszki, które lubię, kocham, i w ogóle</h1>
+        </header>
+        <main>
+            <p class="adno">Kliknij ptoka żeby dowiedzieć się więcej</p>
+            <section class="ptok">
+                <p>Mazurek</p>
+                <p>Wróbel</p>
+                <p>Bogatka</p>
+                <p>Modraszka</p>
+                <p>Kawka</p>
+                <p>Kruk</p>
+            </section>
+            <noscript>
+                <h3>To nie zadziała. Włącz JavaScript.</h3>
+            </noscript>
+            <section id="ptoszek"></section>
+        </main>
+        <section class="ending">
+            <img src="images/bords/passerdom.png" alt="Mem 'is this a pigeon' przerobiony na podobiznę autora strony, wskazujący na wróbla domowego."> 
+        </section>
+        <footer id="stopka"></footer>
+    </div>
+</body>
+</html>

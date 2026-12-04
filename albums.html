@@ -5,44 +5,14 @@
     <meta charset="UTF-8">
     <meta name="theme-color" content="#000000">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nic tu ciekawego, możesz wyjść bez obaw że coś cię ominie. A tak serio to strona o mnie.">
+    <meta name="description" content="I'm on a road, I'm not proud of the things I have done.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.wegrzvnxwski.github.io/wegrzvnxwskis-site/albums">
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Indie+Flower&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://wegrzvnxwski.github.io/wegrzvnxwskis-site/albums">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="images/icon.png">
-    <title>Albumy, które siadły – Kacprowa strona</title>
+    <title>Albumy, które siadły</title>
     <script src="layout.js" defer></script>
-    <script defer>
-        async function zaladujMuzyke() {
-            const response = await fetch('albums.json');
-            const albumy = await response.json();
-
-            const sekcjaSpotify = document.getElementById('spotify-smietnik');
-            const sekcjaUnderground = document.getElementById('underground-smietnik');
-
-            const naSpotify = albumy.filter(album => album.czySpotify === true);
-            const bezSpotify = albumy.filter(album => album.czySpotify === false);
-
-            naSpotify.forEach(album => {
-                sekcjaSpotify.innerHTML += `
-                    <a href="${album.url}" target="_blank">
-                        <img src="${album.okladka}" alt="${album.tytul}">
-                    </a>
-                `;
-            });
-
-            bezSpotify.forEach(album => {
-                sekcjaUnderground.innerHTML += `
-                    <a href="${album.url}" target="_blank" rel="noopener noreferrer">
-                        <img src="${album.okladka}" alt="${album.tytul}">
-                    </a>
-                `;
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', zaladujMuzyke);
-    </script>
+    <script src="albums.js"></script>
 </head>
 
 <body>
@@ -57,7 +27,7 @@
                 <h3 style="text-align: center;">Uh-oh! Nie masz włączonego JavaScriptu! No trudno, nie posłuchasz sobie muzyczki.</h3>
             </noscript>
             <section class="albums" id="spotify-smietnik"></section>
-            <h2 style="text-align:center;font-family:'Indie Flower','Google Sans',monospace;">Albumy i wykonawcy, których nie ma na Spotify (a są cudowne):</h2>
+            <h2 style="text-align:center;font-family:'Kapis Handwriting';font-weight:lighter;font-size:2.5em;">Albumy i wykonawcy, których nie ma na Spotify (a są cudowne):</h2>
             <noscript>
                 <h3 style="text-align: center;">Włącz JSa, pls >_<</h3>
             </noscript>
