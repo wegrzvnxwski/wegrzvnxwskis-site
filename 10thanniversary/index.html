@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-pl="10 lat kanału">10th anniversary</title>
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="yay!">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://wegrzvnxwski.github.io/wegrzvnxwskis-site/10thanniversary/">
+    <link rel="icon" href="../images/icon.png">
+    <script defer>
+        const userLang = navigator.language || navigator.userLanguage;
+        
+        if (userLang.toLowerCase().startsWith('pl')) {
+            document.querySelectorAll('[data-pl]').forEach(el => {
+            el.textContent = el.getAttribute('data-pl');
+            });
+        }
+    </script>
+    <style>
+        @font-face {
+            font-family: "Kapis Handwriting";
+            src: url("../fonts/KapisHandwriting-Regular.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "Google Sans";
+            src: url('../fonts/Google_Sans/GoogleSans-VariableFont_GRAD\,opsz\,wght.ttf');
+        }
+
+        /* =============== GŁÓWNY STYL =============== */
+        html, body {
+            margin: 0;
+            padding: 0;
+            color: #dedede;
+            font-family: "Google Sans", sans-serif;
+            min-height:100vh;
+            width:100%;
+            overflow-x: hidden;
+            background-color:#000;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('../images/background.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+        }
+
+        @keyframes fadeInMain {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        body{
+            animation: fadeInMain 0.7s ease;
+            -webkit-animation: fadeInMain 0.7s ease;
+        }
+
+        .wrapper{
+            background-color: #000000e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        h1{
+            font-family: "Kapis Handwriting", monospace;
+            text-align:center;
+            font-weight:lighter;
+            margin-top:20px;
+            font-size:3.5em;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(53, 53, 53, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #494949;
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(53, 53, 53, 0.3) #000;
+        }
+
+        /* menu kontekstowe */
+
+        .context-menu {
+            position: fixed;
+            z-index: 999999;
+            width: 220px;
+            padding: 6px;
+            background: #111;
+            border: 1px solid #444;
+            color: #ddd;
+            font: 13px monospace;
+            box-shadow: 4px 4px 0 #000;
+        }
+
+        .context-menu button {
+            display: block;
+            width: 100%;
+            padding: 9px 10px;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .context-menu button:hover {
+            background: #333;
+            color: white;
+        }
+
+        .menu-footer {
+            padding: 8px 10px;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu-separator {
+            height: 1px;
+            background: #333;
+            margin: 5px 0;
+        }
+
+        .context-menu .danger {
+            color: rgb(102, 221, 114);
+        }
+
+        /* =============== ELEMENTY WSPÓLNE =============== */
+        /* navbar, albo chociaż jego namiastka */
+        .minimal-nav {
+            display: flex;
+            justify-content: right;
+            gap: 1.25rem;
+            padding: 1rem;
+            background: transparent;
+            font-size:1.25rem;
+            list-style: none;
+        }
+
+        .minimal-nav img{
+            width:25px;
+            height:auto;
+            opacity:0.7;
+            transition: all 0.3s ease;
+        }
+        .nav-link img:hover, .currently-here {
+            opacity: 1;
+            scale: 1.25;
+        }
+
+        /* stopka? o ile można to nazwać stopką */
+        .the-veri-end{
+            text-align: center;
+            background-color: #11111198;
+            color: white;
+            padding: 10px 0;
+        }
+
+        /* natywne dla tej podstrony*/
+
+        .spinner {
+            padding:20px;
+            display: block;
+            margin: 40px auto;
+            width:500px;
+            max-width: 500px;
+            animation: aleSieKreci 0.5s linear infinite;
+        }
+
+        @keyframes aleSieKreci {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        .birbSelector{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            list-style:none;
+            flex-wrap:wrap;
+            flex-direction:row;
+        }
+
+        .birbSelector img{
+            width:85px;
+            height:auto;
+        }
+    </style>
+    <script defer>
+                (function () {
+        function wrzucStopke() {
+            const html = `
+                    <div class="the-veri-end">
+                        <small>&#x1F12F; <span id="rok"></span> wegrzvnxwski. Wszystkie prawa nie istnieją.</small>
+                    </div>
+            `;
+            const lo = document.getElementById("stopka");
+            if (lo) lo.innerHTML = html;
+            document.getElementById("rok").textContent = new Date().getFullYear();
+        }
+
+        function miniNavbarek() {
+            const html = `
+                        <ul class="minimal-nav">
+                            <li><a href="../index" title="Strona główna" class="nav-link"><img src="../images/icons/home.png" alt="Strona główna"></a></li>
+                            <li><a href="../aboutme" title="O mnie" class="nav-link"><img src="../images/icons/aboutme.png" alt="O mnie"></a></li>
+                            <li><a href="../albums" title="Albumy, które siadły" class="nav-link"><img src="../images/icons/albums.png" alt="Albumy, które siadły"></a></li>
+                            <li><a href="../ksiazki" title="Moja biblioteczka" class="nav-link"><img src="../images/icons/book.png" alt="książka"></a></li>
+                        </ul>
+            `;
+            const lo = document.getElementById("navbarek");
+            if (lo) lo.innerHTML = html;
+        }
+
+            document.addEventListener("DOMContentLoaded", () => {
+            wrzucStopke();
+            miniNavbarek();
+        });
+        })();
+
+        // menus kontekstowy
+
+        const menuItems = [
+            { label: "⌂  Homepage", action: "home" },
+            { label: "←  Go back", action: "back" },
+            { label: "⟳  Reload", action: "reload" },
+            { separator: true },
+            { label: "▣  Copy page URL", action: "copy" },
+            { label: "🐦︎  Feed the birbs", action: "birbs" },
+            { separator: true },
+            { label: "🚎︎  Trolleybus?", action: "trolleybus", danger: true }
+        ];
+
+        let activeMenu = null;
+
+        function closeMenu() {
+            activeMenu?.remove();
+            activeMenu = null;
+        }
+
+        function createMenu(x, y) {
+            closeMenu();
+
+            const menu = document.createElement("div");
+            menu.className = "context-menu";
+
+            menuItems.forEach(item => {
+                if (item.separator) {
+                    const separator = document.createElement("div");
+                    separator.className = "menu-separator";
+                    menu.appendChild(separator);
+                    return;
+                }
+
+                const button = document.createElement("button");
+                button.textContent = item.label;
+
+                if (item.danger) button.classList.add("danger");
+
+                button.addEventListener("click", () => {
+                    handleAction(item.action);
+                    closeMenu();
+                });
+
+                menu.appendChild(button);
+            });
+
+            document.body.appendChild(menu);
+            activeMenu = menu;
+
+            const rect = menu.getBoundingClientRect();
+
+            menu.style.left =
+                `${Math.max(5, Math.min(x, innerWidth - rect.width - 5))}px`;
+
+            menu.style.top =
+                `${Math.max(5, Math.min(y, innerHeight - rect.height - 5))}px`;
+        }
+
+        function handleAction(action) {
+            switch (action) {
+                case "home":
+                    location.href = "../";
+                    break;
+                case "back":
+                    history.back();
+                    break;
+                case "reload":
+                    location.reload();
+                    break;
+                case "copy":
+                    navigator.clipboard.writeText(location.href);
+                    break;
+                case "birbs":
+                    window.open("https://www.youtube.com/watch?v=Ujd5E9wTqfs", "_blank", "noopener,noreferrer"); // ptoki sobie żrą
+                    break;
+                case "trolleybus":
+                    window.open("https://www.youtube.com/@tyskielinietrolejbusowe6171", "_blank", "noopener,noreferrer");
+                    break;
+            }
+        }
+
+        document.addEventListener("contextmenu", event => {
+            event.preventDefault();
+            createMenu(event.clientX, event.clientY);
+        });
+
+        document.addEventListener("pointerdown", event => {
+            if (activeMenu && !activeMenu.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeMenu();
+        });
+    </script>
+</head>
+    <body>
+        <div class="wrapper">
+            <header>
+                <nav id="navbarek"></nav>
+            </header>
+            <main>
+                <h1 data-pl="Wybierz swojego ptaka">Choose your birb</h1>
+                    <ul class="birbSelector">
+                        <li>
+                            <img src="wrobel.png" alt="Passer domesticus" onclick="selectBorb(this.src)">
+                        </li>
+                        <li>
+                            <img src="mazurek.png" alt="Passer montanus" onclick="selectBorb(this.src)">
+                        </li>
+                        <li>
+                            <img src="modracha.png" alt="Cyanistes caeruleus" onclick="selectBorb(this.src)">
+                        </li>
+                        <li>
+                            <img src="bogatka.png" alt="Parus major" onclick="selectBorb(this.src)">
+                        </li>
+                        <li>
+                            <img src="glab.png" alt="Columba livia" onclick="selectBorb(this.src)">
+                        </li>
+                    </ul>
+                <div id="birbContainer"></div>
+            </main>
+            <footer id="stopka"></footer>
+        </div>
+        <script>
+            function selectBorb(file){
+                document.getElementById('birbContainer').innerHTML = `<img src=${file} class='spinner'>`;
+            }
+        </script>
+    </body>
+</html>
