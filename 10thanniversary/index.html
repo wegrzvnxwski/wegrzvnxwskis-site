@@ -196,6 +196,13 @@
             to   { transform: rotate(360deg); }
         }
 
+        @media (max-width: 600px) {
+            .spinner {
+                width: 80%;
+                max-width: 300px;
+            }
+        }
+
         .birbSelector{
             display:flex;
             align-items:center;
@@ -216,7 +223,7 @@
         function wrzucStopke() {
             const html = `
                     <div class="the-veri-end">
-                        <small>&#x1F12F; <span id="rok"></span> wegrzvnxwski. Wszystkie prawa nie istnieją.</small>
+                        <small data-pl="wegrzvnxwski. Wszystkie prawa nie istnieją.">&#x1F12F; <span id="rok"></span> wegrzvnxwski. All rights don't exist.</small>
                     </div>
             `;
             const lo = document.getElementById("stopka");
